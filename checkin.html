@@ -321,6 +321,12 @@
     gpsReady = false;
     setGPS('searching', 'กำลังระบุพิกัด...', 'กรุณาอนุญาตการเข้าถึง GPS');
     updateBtnState();
+    // v25: รอบ 1 = GPS แม่นยำสูง 12 วิ · หาไม่ทัน/หาไม่เจอ → รอบ 2 อัตโนมัติ = โหมดปกติ (Wi-Fi/เสาสัญญาณ) 20 วิ
+    //      ในห้างสัญญาณดาวเทียมอ่อน รอบ 1 มักหมดเวลา · หลังบ้านยังเช็ครัศมี 200 ม. เหมือนเดิม
+    geoTry(true);
+  }
+
+  function geoTry(high) {
     navigator.geolocation.getCurrentPosition(
       function(pos) {
         gpsCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
@@ -332,6 +338,11 @@
       },
       function(err) {
         var denied = (err && err.code === 1);
+        if (high && !denied) {
+          setGPS('searching', 'กำลังลองอีกวิธี...', 'สัญญาณ GPS อ่อน — ใช้ Wi-Fi/เสาสัญญาณช่วยหา');
+          geoTry(false);
+          return;
+        }
         var msg = denied
           ? 'ไม่ได้รับอนุญาตให้ใช้ตำแหน่ง'
           : (err && err.code === 3 ? 'หาตำแหน่งไม่ทัน (สัญญาณอ่อน)' : 'ไม่สามารถระบุพิกัดได้');
@@ -341,7 +352,8 @@
         reportGpsFail(denied ? 'DENIED' : (err && err.code === 3 ? 'TIMEOUT' : 'UNAVAILABLE'));
         updateBtnState();
       },
-      { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
+      high ? { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
+           : { enableHighAccuracy: false, timeout: 20000, maximumAge: 15000 }
     );
   }
   el('gpsRetry').addEventListener('click', startGPS);
