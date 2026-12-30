@@ -76,9 +76,70 @@
   .edit-box button{width:100%;font-size:16px;font-weight:700;border:none;border-radius:12px;padding:14px;margin-top:6px;font-family:inherit}
   .edit-box .go{background:var(--amber);color:#fff}
   .edit-box .no{background:#fff;color:var(--muted);border:1px solid var(--line)}
+
+    /* v27: หน้าสำเร็จแบบอนิเมชั่น (CSS ล้วน) */
+    .fx { position: fixed; inset: 0; z-index: 400; display: none; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 28px 24px; overflow: hidden auto; background: var(--fxb); color: var(--fxk); }
+    .fx.checkin  { --fxb:#E8F7EF; --fxh:#FFFFFF; --fxk:#12352A; --fxa:#146C43; --fxq:#3F6656; --fxbb:#146C43; --fxbt:#FFFFFF; }
+    .fx.checkout { --fxb:#1E2A4A; --fxh:#2F3E68; --fxk:#FFFFFF; --fxa:#FFD98A; --fxq:#C3CCE4; --fxbb:#FFFFFF; --fxbt:#1E2A4A; }
+    .fx.order    { --fxb:#E9F2FE; --fxh:#FFFFFF; --fxk:#12294A; --fxa:#1B5CB8; --fxq:#47617F; --fxbb:#1B5CB8; --fxbt:#FFFFFF; }
+    .fx.dup      { --fxb:#FFFFFF; --fxh:#F4F6F8; --fxk:#1F2733; --fxa:#C0392B; --fxq:#5F6B7A; --fxbb:#C0392B; --fxbt:#FFFFFF; }
+    .fx.sales    { --fxb:#F1ECFD; --fxh:#FFFFFF; --fxk:#2A1C52; --fxa:#5B3DB0; --fxq:#5F5480; --fxbb:#5B3DB0; --fxbt:#FFFFFF; }
+    .fx.paid     { --fxb:#E3F6F5; --fxh:#FFFFFF; --fxk:#0D3533; --fxa:#0B6B66; --fxq:#3C6664; --fxbb:#0B6B66; --fxbt:#FFFFFF; }
+    .fx.pickall  { --fxb:#FFF6DC; --fxh:#FFFFFF; --fxk:#3D2E05; --fxa:#8A5A00; --fxq:#6E5A26; --fxbb:#8A5A00; --fxbt:#FFFFFF; }
+    .fx, .fx * { box-sizing: border-box; }
+    .fx-stage { position: relative; width: 260px; height: 170px; flex-shrink: 0; }
+    .fx-halo { position: absolute; left: 55px; top: 4px; width: 150px; height: 150px; border-radius: 50%; background: var(--fxh); }
+    .fx-hero { position: absolute; left: 65px; top: 19px; width: 130px; font-size: 84px; line-height: 120px; }
+    .fx-tick { position: absolute; left: 160px; top: 108px; width: 50px; height: 50px; border-radius: 50%; background: #1E8449; border: 4px solid #fff; }
+    .fx-tick svg { display: block; width: 42px; height: 42px; }
+    .fx-tick path { fill: none; stroke: #fff; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24; }
+    .fx.dup .fx-tick { display: none; }
+    .fx-p { position: absolute; left: 130px; top: 66px; font-size: 28px; opacity: 0; }
+    .fx-title { font-size: 26px; font-weight: 800; margin-top: 14px; }
+    .fx-msg { font-size: 19px; font-weight: 700; line-height: 1.5; margin-top: 6px; color: var(--fxa); white-space: pre-line; }
+    .fx-emo { font-size: 26px; line-height: 1.5; white-space: nowrap; }
+    .fx-detail { font-size: 15px; line-height: 1.6; margin-top: 4px; color: var(--fxq); white-space: pre-line; }
+    .fx-btns { width: 100%; max-width: 340px; margin-top: 30px; }
+    .fx-main { width: 100%; border: none; border-radius: 16px; padding: 17px; font-size: 17px; font-weight: 800; font-family: inherit;
+      background: var(--fxbb); color: var(--fxbt); }
+    .fx-alt { width: 100%; border: none; background: transparent; padding: 14px; margin-top: 4px; font-size: 15px; font-family: inherit; color: var(--fxq); }
+    .fx-halo { animation: fxPop .5s both; }
+    .fx-tick { animation: fxPop .45s .45s cubic-bezier(.2,1.6,.4,1) both; }
+    .fx-tick path { animation: fxDraw .3s .8s both; }
+    .fx-title { animation: fxUp .4s .5s both; } .fx-msg { animation: fxUp .4s .7s both; }
+    .fx-emo { animation: fxPop .4s .9s cubic-bezier(.2,1.6,.4,1) both; } .fx-detail { animation: fxUp .4s 1s both; }
+    .fx-btns { animation: fxUp .4s .9s both; }
+    .fx-p { animation: fxFly 1.4s .5s ease-out both; }
+    .fx.checkin .fx-hero { animation: fxPop .5s both, fxFlex .5s .6s 3 ease-in-out; }
+    .fx.checkout .fx-hero { animation: fxMoon 1.1s ease-out both; }
+    .fx.order .fx-hero { animation: fxRide 1.1s cubic-bezier(.2,.8,.3,1) both; }
+    .fx.sales .fx-hero, .fx.paid .fx-hero, .fx.pickall .fx-hero { animation: fxPop .5s both, fxJump .5s .5s 3 ease-in-out; }
+    .fx.dup .fx-hero { animation: fxPop .4s both; }
+    @keyframes fxPop { from { transform: scale(0); } to { transform: scale(1); } }
+    @keyframes fxFlex { 50% { transform: rotate(-14deg) scale(1.15); } }
+    @keyframes fxJump { 50% { transform: translateY(-20px); } }
+    @keyframes fxDraw { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+    @keyframes fxUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+    @keyframes fxFly { 0% { opacity: 0; transform: translate(-50%,0) scale(.3); } 25% { opacity: 1; }
+      100% { opacity: 0; transform: translate(var(--x),var(--y)) scale(1.1) rotate(var(--r)); } }
+    @keyframes fxMoon { from { opacity: 0; transform: translateY(80px) rotate(-30deg); } to { opacity: 1; transform: none; } }
+    @keyframes fxRide { 0% { transform: translateX(300px); } 80% { transform: translateX(-12px); } 100% { transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .fx, .fx * { animation: none !important; } }
 </style>
 </head>
 <body>
+<!-- v27: หน้าสำเร็จแบบอนิเมชั่น -->
+<div class="fx" id="fx" role="dialog" aria-live="polite">
+  <div class="fx-stage"><div class="fx-halo"></div><div class="fx-hero" id="fxHero"></div>
+    <div class="fx-tick"><svg viewBox="0 0 28 28"><path d="M7 14.5l5 5 9-10"/></svg></div>
+    <span id="fxParts" aria-hidden="true"></span></div>
+  <div class="fx-title" id="fxTitle"></div>
+  <div class="fx-msg" id="fxMsg"></div>
+  <div class="fx-emo" id="fxEmo" aria-hidden="true"></div>
+  <div class="fx-detail" id="fxDetail"></div>
+  <div class="fx-btns"><button type="button" class="fx-main" id="fxMain"></button><button type="button" class="fx-alt" id="fxAlt"></button></div>
+</div>
 <div class="wrap">
   <a class="home-link" href="index.html">‹ หน้าแรก</a>
   <h1>ส่งยอดขายรายวัน</h1>
@@ -333,6 +394,12 @@ function submitSales(){
       // v21: ส่งหลังเที่ยงคืน → ไม่ชวนเช็คเอาต์ (หน้าเช็คอินนับเป็นวันใหม่แล้ว กดพลาด = เช็คอินวันใหม่)
       $("after").querySelector(".go").style.display = salesLate ? "none" : "block";
       $("after").style.display = "block";
+      // v27: หน้าสำเร็จ · ส่งหลังเที่ยงคืน → ไม่ชวนเช็คเอาท์
+      showFx("sales", { hero: "💰", parts: ["👏", "✨", "🪙", "🎉"], title: "ส่งยอดสำเร็จ",
+        msg: "ขอบคุณนะ วันนี้เก่งมาก", emo: "💰👏",
+        detail: Number(res.amount).toLocaleString("en-US") + " บาท · " + res.branch_name + (res.date ? "\nยอดของวันที่ " + isoToLabel(res.date) : ""),
+        main: salesLate ? "กลับหน้าแรก" : "ไปเช็คเอาท์", onMain: salesLate ? goHome : function(){ location.href = "checkin.html"; },
+        alt: salesLate ? "" : "กลับหน้าแรก", onAlt: goHome });
       return;
     }
     btn.disabled = false;
@@ -353,6 +420,31 @@ function submitSales(){
     showMsg("err", "เชื่อมต่อไม่สำเร็จ ลองใหม่อีกครั้ง\n[" + (e && e.message ? e.message : e) + "]");
   });
 }
+
+  // ── v27: หน้าสำเร็จแบบอนิเมชั่น ────────────────────
+  // o: { hero, parts:[emoji], title, msg, emo, detail, main, onMain, alt, onAlt }
+  function fxEl(id) { return document.getElementById(id); }
+  function showFx(kind, o) {
+    var box = fxEl('fx'), at = Date.now();
+    var POS = [[-130, -62, -40], [84, -66, 40], [-122, 44, -80], [92, 38, 80]];
+    fxEl('fxHero').textContent = o.hero; fxEl('fxTitle').textContent = o.title; fxEl('fxMsg').textContent = o.msg || '';
+    fxEl('fxEmo').textContent = o.emo || ''; fxEl('fxDetail').textContent = o.detail || '';
+    var wrap = fxEl('fxParts'); wrap.textContent = '';
+    (o.parts || []).forEach(function(e, i) {
+      var s = document.createElement('span'), p = POS[i % POS.length];
+      s.className = 'fx-p'; s.textContent = e;
+      s.style.setProperty('--x', p[0] + 'px'); s.style.setProperty('--y', p[1] + 'px'); s.style.setProperty('--r', p[2] + 'deg');
+      wrap.appendChild(s);
+    });
+    var bind = function(id, label, fn) {
+      var b = fxEl(id); b.textContent = label || ''; b.style.display = label ? 'block' : 'none';
+      b.onclick = function() { if (Date.now() - at < 500) return; fn(); };   // กันแตะเบิ้ลทะลุมาโดนปุ่ม
+    };
+    bind('fxMain', o.main, o.onMain); bind('fxAlt', o.alt, o.onAlt);
+    box.style.display = 'none'; box.className = 'fx ' + kind; void box.offsetWidth; box.style.display = 'flex'; box.scrollTop = 0;
+  }
+  function hideFx() { fxEl('fx').style.display = 'none'; }
+  function goHome() { location.href = 'index.html'; }
 </script>
 </body>
 </html>

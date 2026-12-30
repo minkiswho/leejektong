@@ -183,6 +183,98 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .toast.err { background: var(--error-text); }
+
+    /* v27: หน้าสำเร็จแบบอนิเมชั่น (CSS ล้วน) */
+    .fx { position: fixed; inset: 0; z-index: 400; display: none; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 28px 24px; overflow: hidden auto; background: var(--fxb); color: var(--fxk); }
+    .fx.checkin  { --fxb:#E8F7EF; --fxh:#FFFFFF; --fxk:#12352A; --fxa:#146C43; --fxq:#3F6656; --fxbb:#146C43; --fxbt:#FFFFFF; }
+    .fx.checkout { --fxb:#1E2A4A; --fxh:#2F3E68; --fxk:#FFFFFF; --fxa:#FFD98A; --fxq:#C3CCE4; --fxbb:#FFFFFF; --fxbt:#1E2A4A; }
+    .fx.order    { --fxb:#E9F2FE; --fxh:#FFFFFF; --fxk:#12294A; --fxa:#1B5CB8; --fxq:#47617F; --fxbb:#1B5CB8; --fxbt:#FFFFFF; }
+    .fx.dup      { --fxb:#FFFFFF; --fxh:#F4F6F8; --fxk:#1F2733; --fxa:#C0392B; --fxq:#5F6B7A; --fxbb:#C0392B; --fxbt:#FFFFFF; }
+    .fx.sales    { --fxb:#F1ECFD; --fxh:#FFFFFF; --fxk:#2A1C52; --fxa:#5B3DB0; --fxq:#5F5480; --fxbb:#5B3DB0; --fxbt:#FFFFFF; }
+    .fx.paid     { --fxb:#E3F6F5; --fxh:#FFFFFF; --fxk:#0D3533; --fxa:#0B6B66; --fxq:#3C6664; --fxbb:#0B6B66; --fxbt:#FFFFFF; }
+    .fx.pickall  { --fxb:#FFF6DC; --fxh:#FFFFFF; --fxk:#3D2E05; --fxa:#8A5A00; --fxq:#6E5A26; --fxbb:#8A5A00; --fxbt:#FFFFFF; }
+    .fx, .fx * { box-sizing: border-box; }
+    .fx-stage { position: relative; width: 260px; height: 170px; flex-shrink: 0; }
+    .fx-halo { position: absolute; left: 55px; top: 4px; width: 150px; height: 150px; border-radius: 50%; background: var(--fxh); }
+    .fx-hero { position: absolute; left: 65px; top: 19px; width: 130px; font-size: 84px; line-height: 120px; }
+    .fx-tick { position: absolute; left: 160px; top: 108px; width: 50px; height: 50px; border-radius: 50%; background: #1E8449; border: 4px solid #fff; }
+    .fx-tick svg { display: block; width: 42px; height: 42px; }
+    .fx-tick path { fill: none; stroke: #fff; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24; }
+    .fx.dup .fx-tick { display: none; }
+    .fx-p { position: absolute; left: 130px; top: 66px; font-size: 28px; opacity: 0; }
+    .fx-title { font-size: 26px; font-weight: 800; margin-top: 14px; }
+    .fx-msg { font-size: 19px; font-weight: 700; line-height: 1.5; margin-top: 6px; color: var(--fxa); white-space: pre-line; }
+    .fx-emo { font-size: 26px; line-height: 1.5; white-space: nowrap; }
+    .fx-detail { font-size: 15px; line-height: 1.6; margin-top: 4px; color: var(--fxq); white-space: pre-line; }
+    .fx-btns { width: 100%; max-width: 340px; margin-top: 30px; }
+    .fx-main { width: 100%; border: none; border-radius: 16px; padding: 17px; font-size: 17px; font-weight: 800; font-family: inherit;
+      background: var(--fxbb); color: var(--fxbt); }
+    .fx-alt { width: 100%; border: none; background: transparent; padding: 14px; margin-top: 4px; font-size: 15px; font-family: inherit; color: var(--fxq); }
+    .fx-halo { animation: fxPop .5s both; }
+    .fx-tick { animation: fxPop .45s .45s cubic-bezier(.2,1.6,.4,1) both; }
+    .fx-tick path { animation: fxDraw .3s .8s both; }
+    .fx-title { animation: fxUp .4s .5s both; } .fx-msg { animation: fxUp .4s .7s both; }
+    .fx-emo { animation: fxPop .4s .9s cubic-bezier(.2,1.6,.4,1) both; } .fx-detail { animation: fxUp .4s 1s both; }
+    .fx-btns { animation: fxUp .4s .9s both; }
+    .fx-p { animation: fxFly 1.4s .5s ease-out both; }
+    .fx.checkin .fx-hero { animation: fxPop .5s both, fxFlex .5s .6s 3 ease-in-out; }
+    .fx.checkout .fx-hero { animation: fxMoon 1.1s ease-out both; }
+    .fx.order .fx-hero { animation: fxRide 1.1s cubic-bezier(.2,.8,.3,1) both; }
+    .fx.sales .fx-hero, .fx.paid .fx-hero, .fx.pickall .fx-hero { animation: fxPop .5s both, fxJump .5s .5s 3 ease-in-out; }
+    .fx.dup .fx-hero { animation: fxPop .4s both; }
+    @keyframes fxPop { from { transform: scale(0); } to { transform: scale(1); } }
+    @keyframes fxFlex { 50% { transform: rotate(-14deg) scale(1.15); } }
+    @keyframes fxJump { 50% { transform: translateY(-20px); } }
+    @keyframes fxDraw { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+    @keyframes fxUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+    @keyframes fxFly { 0% { opacity: 0; transform: translate(-50%,0) scale(.3); } 25% { opacity: 1; }
+      100% { opacity: 0; transform: translate(var(--x),var(--y)) scale(1.1) rotate(var(--r)); } }
+    @keyframes fxMoon { from { opacity: 0; transform: translateY(80px) rotate(-30deg); } to { opacity: 1; transform: none; } }
+    @keyframes fxRide { 0% { transform: translateX(300px); } 80% { transform: translateX(-12px); } 100% { transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .fx, .fx * { animation: none !important; } }
+
+    /* v27: จัดเสร็จทีละใบ — ของขึ้นรถ → รถสตาร์ต พ่นควัน → ออกตัว (แตะที่ฉาก = ปิดฉาก · ไม่ทะลุไปโดนปุ่มข้างหลัง) */
+    .gs { position: fixed; left: 50%; bottom: 20px; width: calc(100% - 32px); max-width: 420px; transform: translateX(-50%); z-index: 350;
+      display: none; overflow: hidden; background: #fff; border-radius: 20px; border: 1px solid #DDE6EF; box-shadow: 0 10px 34px rgba(31,39,51,.22); text-align: center; }
+    .gs-road { position: relative; height: 122px; overflow: hidden; background: #E6F2FC; }
+    .gs-ground { position: absolute; left: 0; right: 0; bottom: 0; height: 20px; background: #5F6B7A; }
+    .gs-dash { position: absolute; left: 0; width: 200%; bottom: 8px; height: 3px;
+      background: repeating-linear-gradient(90deg, #fff 0 22px, transparent 22px 44px); }
+    .gs-car { position: absolute; left: 50%; margin-left: -40px; bottom: 10px; width: 80px; height: 80px; }
+    .gs-body { position: absolute; inset: 0; }
+    .gs-body span { display: block; font-size: 68px; line-height: 80px; width: 80px; transform: scaleX(-1); }
+    .gs-line { position: absolute; right: 88px; height: 4px; border-radius: 2px; background: #8FB4D6; opacity: 0; }
+    .gs-puff { position: absolute; bottom: 20px; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; background: #B7C2CE; opacity: 0; }
+    .gs-item { position: absolute; font-size: 28px; line-height: 34px; width: 34px; left: 8%; bottom: 22px; opacity: 0; }
+    .gs-beep { position: absolute; left: calc(50% + 34px); bottom: 76px; font-size: 14px; font-weight: 800; color: #1B5CB8; opacity: 0; }
+    .gs-text { font-size: 17px; font-weight: 800; color: #1F2733; padding: 11px 12px 2px; }
+    .gs-sub { font-size: 13px; color: #5F6B7A; padding: 0 12px 12px; }
+    .gs.go { animation: gsIn .25s both, gsOut .3s 3.1s both; }
+    .gs.go .gs-item { animation: gsHop .55s calc(.15s + var(--i) * .28s) cubic-bezier(.4,0,.6,1) both; }
+    .gs.go .gs-body { animation: gsSquash .2s .65s 3 both, gsShake .09s 1.35s 6 linear; }
+    .gs.go .gs-car { animation: gsDrive 1s 1.9s cubic-bezier(.6,-.15,.8,.5) both; }
+    .gs.go .gs-dash { animation: gsRoad .9s 1.95s ease-in both; }
+    .gs.go .gs-line { animation: gsLine .7s calc(2.05s + var(--i) * .07s) both; }
+    .gs.go .gs-puff { animation: gsPuff .9s var(--d) ease-out both; }
+    .gs.go .gs-beep { animation: gsBeep .5s 1.4s both; }
+    .order-card.leaving { pointer-events: none; animation: gsCard .45s .35s ease-in both; }
+    .gs-stamp { position: absolute; right: 18px; bottom: 74px; font-size: 22px; font-weight: 800; color: var(--success); background: #fff;
+      border: 3px solid var(--success); border-radius: 10px; padding: 4px 12px; animation: gsStamp .3s both; }
+    @keyframes gsIn { from { opacity: 0; transform: translate(-50%, 40px); } to { opacity: 1; transform: translate(-50%, 0); } }
+    @keyframes gsOut { from { opacity: 1; } to { opacity: 0; } }
+    @keyframes gsHop { 0% { opacity: 0; left: 8%; bottom: 22px; transform: rotate(0); } 15% { opacity: 1; }
+      55% { left: 30%; bottom: 84px; transform: rotate(160deg); } 92% { opacity: 1; } 100% { opacity: 0; left: calc(50% - 26px); bottom: 42px; transform: rotate(340deg); } }
+    @keyframes gsSquash { 50% { transform: scale(1.05,.9) translateY(5px); } }
+    @keyframes gsShake { 0%,100% { transform: translate(0,0); } 30% { transform: translate(-2px,-2px); } 70% { transform: translate(2px,1px); } }
+    @keyframes gsDrive { from { left: 50%; } to { left: calc(100% + 90px); } }
+    @keyframes gsRoad { from { transform: translateX(0); } to { transform: translateX(-44%); } }
+    @keyframes gsLine { 0% { opacity: 0; width: 4px; } 40% { opacity: 1; width: var(--w); } 100% { opacity: 0; width: var(--w); } }
+    @keyframes gsPuff { 0% { opacity: 0; transform: scale(.3); } 25% { opacity: .9; } 100% { opacity: 0; transform: translate(-34px,-30px) scale(2.5); } }
+    @keyframes gsBeep { 0% { opacity: 0; transform: scale(.4); } 40% { opacity: 1; transform: scale(1.1); } 100% { opacity: 0; transform: translate(10px,-10px); } }
+    @keyframes gsStamp { from { opacity: 0; transform: rotate(-8deg) scale(2.4); } to { opacity: 1; transform: rotate(-8deg) scale(1); } }
+    @keyframes gsCard { to { opacity: 0; transform: translateX(110%); } }
+    @media (prefers-reduced-motion: reduce) { .gs, .gs *, .gs-stamp, .order-card.leaving { animation: none !important; } }
   </style>
 </head>
 <body>
@@ -212,6 +304,29 @@
 
 <!-- CONTENT (injected) -->
 <div id="content" style="display:none"></div>
+
+<!-- v27: หน้าสำเร็จแบบอนิเมชั่น -->
+<div class="fx" id="fx" role="dialog" aria-live="polite">
+  <div class="fx-stage"><div class="fx-halo"></div><div class="fx-hero" id="fxHero"></div>
+    <div class="fx-tick"><svg viewBox="0 0 28 28"><path d="M7 14.5l5 5 9-10"/></svg></div>
+    <span id="fxParts" aria-hidden="true"></span></div>
+  <div class="fx-title" id="fxTitle"></div>
+  <div class="fx-msg" id="fxMsg"></div>
+  <div class="fx-emo" id="fxEmo" aria-hidden="true"></div>
+  <div class="fx-detail" id="fxDetail"></div>
+  <div class="fx-btns"><button type="button" class="fx-main" id="fxMain"></button><button type="button" class="fx-alt" id="fxAlt"></button></div>
+</div>
+
+<!-- v27: จัดเสร็จทีละใบ -->
+<div class="gs" id="gs" aria-live="polite">
+  <div class="gs-road" aria-hidden="true"><div class="gs-ground"></div><div class="gs-dash"></div>
+    <i class="gs-puff" style="left:calc(50% - 44px);--d:1.3s"></i><i class="gs-puff" style="left:calc(50% - 44px);--d:1.5s"></i><i class="gs-puff" style="left:calc(50% - 44px);--d:1.7s"></i>
+    <i class="gs-puff" style="left:calc(50% - 40px);--d:1.95s"></i><i class="gs-puff" style="left:50%;--d:2.3s"></i><i class="gs-puff" style="left:62%;--d:2.45s"></i><i class="gs-puff" style="left:76%;--d:2.57s"></i><i class="gs-puff" style="left:90%;--d:2.68s"></i>
+    <span class="gs-item" id="gsI0" style="--i:0"></span><span class="gs-item" id="gsI1" style="--i:1"></span><span class="gs-item" id="gsI2" style="--i:2"></span>
+    <div class="gs-car"><b class="gs-line" style="bottom:52px;--i:0;--w:44px"></b><b class="gs-line" style="bottom:36px;--i:1;--w:62px"></b><b class="gs-line" style="bottom:20px;--i:2;--w:36px"></b><div class="gs-body"><span>🚚</span></div></div>
+    <span class="gs-beep">ปี๊น ๆ!</span></div>
+  <div class="gs-text" id="gsText"></div><div class="gs-sub" id="gsSub"></div>
+</div>
 
 <!-- TOAST -->
 <div class="toast" id="toast"></div>
@@ -365,9 +480,49 @@
     }
   };
 
+  // ── v27: หน้าสำเร็จแบบอนิเมชั่น ────────────────────
+  // o: { hero, parts:[emoji], title, msg, emo, detail, main, onMain, alt, onAlt }
+  function fxEl(id) { return document.getElementById(id); }
+  function showFx(kind, o) {
+    var box = fxEl('fx'), at = Date.now();
+    var POS = [[-130, -62, -40], [84, -66, 40], [-122, 44, -80], [92, 38, 80]];
+    fxEl('fxHero').textContent = o.hero; fxEl('fxTitle').textContent = o.title; fxEl('fxMsg').textContent = o.msg || '';
+    fxEl('fxEmo').textContent = o.emo || ''; fxEl('fxDetail').textContent = o.detail || '';
+    var wrap = fxEl('fxParts'); wrap.textContent = '';
+    (o.parts || []).forEach(function(e, i) {
+      var s = document.createElement('span'), p = POS[i % POS.length];
+      s.className = 'fx-p'; s.textContent = e;
+      s.style.setProperty('--x', p[0] + 'px'); s.style.setProperty('--y', p[1] + 'px'); s.style.setProperty('--r', p[2] + 'deg');
+      wrap.appendChild(s);
+    });
+    var bind = function(id, label, fn) {
+      var b = fxEl(id); b.textContent = label || ''; b.style.display = label ? 'block' : 'none';
+      b.onclick = function() { if (Date.now() - at < 500) return; fn(); };   // กันแตะเบิ้ลทะลุมาโดนปุ่ม
+    };
+    bind('fxMain', o.main, o.onMain); bind('fxAlt', o.alt, o.onAlt);
+    box.style.display = 'none'; box.className = 'fx ' + kind; void box.offsetWidth; box.style.display = 'flex'; box.scrollTop = 0;
+  }
+  function hideFx() { fxEl('fx').style.display = 'none'; }
+  function goHome() { location.href = 'index.html'; }
+
+  // v27: ฉากส่งของ (3.4 วิ · กดใบถัดไประหว่างนี้ได้ ฉากเริ่มใหม่เอง)
+  var pickedCount = 0, sceneTimer = null, allDoneTimer = null;
+  var pickLockUntil = 0;   // การ์ดเลื่อนขึ้นมาแทนที่กัน → กันแตะเบิ้ลโดนใบถัดไป
+  var SCENE_ITEMS = { kitchen: ['🥩', '🥬', '🥚'], dry: ['🍚', '🧂', '📦'], darksoup: ['🍲', '🥩', '📦'] };
+  function playScene(o, left) {
+    var g = el('gs'), it = SCENE_ITEMS[deptClass(o.category)];
+    for (var i = 0; i < 3; i++) el('gsI' + i).textContent = it[i];
+    el('gsText').textContent = left ? 'ส่งไปเลย! เหลืออีก ' + left + ' คิว 💪' : 'ส่งไปเลย! คิวสุดท้ายแล้ว 🎉';
+    el('gsSub').textContent = o.dept_label + ' → ' + o.branch_name;
+    clearTimeout(sceneTimer);
+    g.onclick = function() { clearTimeout(sceneTimer); g.style.display = 'none'; g.classList.remove('go'); };   // แตะ = ปิด
+    g.style.display = 'none'; g.classList.remove('go'); void g.offsetWidth; g.style.display = 'block'; g.classList.add('go');
+    sceneTimer = setTimeout(function() { g.style.display = 'none'; g.classList.remove('go'); }, 3400);
+  }
+
   // ── DO PICK (จัดเสร็จ) ──
   window.doPick = function(orderId) {
-    if (locked[orderId]) return;
+    if (locked[orderId] || Date.now() < pickLockUntil) return;
     locked[orderId] = true;
 
     var btn  = el('btn-' + orderId);
@@ -384,11 +539,29 @@
         if (data.ok) {
           // เอาการ์ดออกจากหน้า + update badge
           var card = el('card-' + orderId);
-          if (card) card.parentNode.removeChild(card);
+          var done = orders.filter(function(o){ return o.order_id === orderId; })[0] || {};
           orders = orders.filter(function(o){ return o.order_id !== orderId; });
           el('queueBadge').textContent = orders.length + ' คิว';
-          toast('จัดเสร็จแล้ว — แจ้งสาขาเรียบร้อย');
-          if (!orders.length) renderQueue();  // โชว์ empty state
+          pickedCount++;
+          pickLockUntil = Date.now() + 1300;
+          if (card) {
+            var st = document.createElement('div');
+            st.className = 'gs-stamp'; st.textContent = 'จัดเสร็จ!';
+            card.style.position = 'relative'; card.appendChild(st); card.classList.add('leaving');
+            setTimeout(function() {
+              if (card.parentNode) card.parentNode.removeChild(card);
+              if (!orders.length) renderQueue();  // โชว์ empty state
+            }, 820);
+          }
+          playScene(done, orders.length);
+          if (!orders.length) {
+            clearTimeout(allDoneTimer);
+            allDoneTimer = setTimeout(function() {
+              showFx('pickall', { hero: '🏆', parts: ['🎉', '🥬', '🥩', '✨'], title: 'จัดครบทุกคิวแล้ว',
+                msg: 'ครัวเราเก่งที่สุด!', emo: '👩‍🍳🔥', detail: 'รอบนี้จัดไป ' + pickedCount + ' ใบ',
+                main: 'กลับหน้าแรก', onMain: goHome });
+            }, 3000);
+          }
         } else {
           locked[orderId] = false;
           if (btn)  btn.disabled = false;
